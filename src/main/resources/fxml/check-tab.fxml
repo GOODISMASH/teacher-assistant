@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Вкладка «Проверка работ» -->
+<Tab text="Проверка работ" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+     fx:controller="ru.osu.assistant.ui.CheckTab">
+    <graphic>
+        <Region styleClass="tab-icon,icon-check"/>
+    </graphic>
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page-scroll">
+        <HBox spacing="18" styleClass="page">
+            <VBox spacing="8" styleClass="card" prefWidth="450" minWidth="380">
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="Пример:" styleClass="hint"/>
+                    <Hyperlink text="тест" styleClass="example-chip" onAction="#onExampleTest"/>
+                    <Hyperlink text="эссе" styleClass="example-chip" onAction="#onExampleEssay"/>
+                    <Hyperlink text="задача" styleClass="example-chip" onAction="#onExampleProblem"/>
+                </HBox>
+                <HBox spacing="10">
+                    <VBox spacing="4">
+                        <Label text="Тип задания" styleClass="field-label"/>
+                        <ComboBox fx:id="typeBox" prefWidth="120"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Название задания" styleClass="field-label"/>
+                        <TextField fx:id="titleField"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Макс. балл" styleClass="field-label" minWidth="-Infinity"/>
+                        <TextField fx:id="maxScoreField" text="10" prefColumnCount="3"/>
+                    </VBox>
+                </HBox>
+                <Label text="Текст задания" styleClass="field-label"/>
+                <TextArea fx:id="taskArea" prefRowCount="2" minHeight="56" wrapText="true"/>
+                <Label text="Эталон (ключ, критерии или ответ)" styleClass="field-label" wrapText="true" minHeight="-Infinity"/>
+                <TextArea fx:id="referenceArea" prefRowCount="2" minHeight="56" wrapText="true"/>
+                <Label text="Работы студентов (разделитель ---)" styleClass="field-label" wrapText="true" minHeight="-Infinity"/>
+                <TextArea fx:id="answersArea" prefRowCount="6" minHeight="96" wrapText="true" VBox.vgrow="ALWAYS"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button fx:id="checkButton" text="Проверить работы" styleClass="primary" onAction="#onCheck">
+                        <graphic>
+                            <Region styleClass="btn-icon,icon-done"/>
+                        </graphic>
+                    </Button>
+                    <ProgressIndicator fx:id="progress" visible="false" prefWidth="24" prefHeight="24"/>
+                </HBox>
+                <Label fx:id="messageLabel" wrapText="true" minHeight="-Infinity"/>
+            </VBox>
+            <VBox spacing="10" styleClass="card" prefWidth="560" HBox.hgrow="ALWAYS">
+                <Label text="Результаты" styleClass="title"/>
+                <Label fx:id="summaryLabel" styleClass="hint" wrapText="true" minHeight="-Infinity"/>
+                <TableView fx:id="resultsTable" minHeight="180" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="codeColumn" text="Работа" prefWidth="100" minWidth="100"/>
+                        <TableColumn fx:id="scoreColumn" text="Балл" prefWidth="84" minWidth="84" styleClass="score-column"/>
+                        <TableColumn fx:id="commentColumn" text="Комментарий" prefWidth="300"/>
+                        <TableColumn fx:id="methodColumn" text="Как проверено" prefWidth="138" minWidth="138"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </HBox>
+    </ScrollPane>
+</Tab>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Вкладка «Вопросы к семинару» -->
+<Tab fx:id="tab" text="Вопросы к семинару" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+     fx:controller="ru.osu.assistant.ui.QuestionsTab">
+    <graphic>
+        <Region styleClass="tab-icon,icon-questions"/>
+    </graphic>
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page-scroll">
+        <VBox spacing="18" styleClass="page">
+            <VBox spacing="8" styleClass="card">
+                <HBox spacing="12" alignment="BOTTOM_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Занятие" styleClass="field-label"/>
+                        <ComboBox fx:id="lessonBox" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Количество" styleClass="field-label" minWidth="-Infinity"/>
+                        <Spinner fx:id="countSpinner" prefWidth="96" minWidth="96"/>
+                    </VBox>
+                    <Button fx:id="generateButton" text="Сгенерировать вопросы" styleClass="primary" minWidth="-Infinity" onAction="#onGenerate">
+                        <graphic>
+                            <Region styleClass="btn-icon,icon-sparkle"/>
+                        </graphic>
+                    </Button>
+                    <ProgressIndicator fx:id="progress" visible="false" prefWidth="24" prefHeight="24"/>
+                </HBox>
+                <Label fx:id="messageLabel" wrapText="true" minHeight="-Infinity"/>
+            </VBox>
+            <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+                <Label fx:id="listTitle" text="Вопросы" styleClass="subtitle" wrapText="true" minHeight="-Infinity"/>
+                <ScrollPane fitToWidth="true" styleClass="plain-scroll" minHeight="150" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="questionsBox" spacing="8"/>
+                </ScrollPane>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button fx:id="saveButton" text="Сохранить оценки" onAction="#onSaveRatings">
+                        <graphic>
+                            <Region styleClass="btn-icon,icon-save"/>
+                        </graphic>
+                    </Button>
+                    <Label fx:id="averageLabel" styleClass="hint"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</Tab>

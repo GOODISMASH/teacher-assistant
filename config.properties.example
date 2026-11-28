@@ -1,0 +1,8 @@
+# Пример файла с секретными настройками.
+# Скопируйте его в config.properties (рядом с pom.xml) и впишите свой ключ API Anthropic.
+# config.properties добавлен в .gitignore, поэтому ключ не попадёт в репозиторий.
+llm.provider=claude
+anthropic.apiKey=your_api_key
+
+# Если порт 8080 занят другой программой, уберите # и укажите другой порт
+# server.port=8081

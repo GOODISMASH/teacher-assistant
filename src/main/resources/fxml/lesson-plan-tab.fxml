@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Вкладка «План занятия» -->
+<Tab fx:id="tab" text="План занятия" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+     fx:controller="ru.osu.assistant.ui.LessonPlanTab">
+    <graphic>
+        <Region styleClass="tab-icon,icon-plan"/>
+    </graphic>
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page-scroll">
+        <HBox spacing="18" styleClass="page">
+            <VBox spacing="8" styleClass="card" prefWidth="390" minWidth="350">
+                <Label text="Новое занятие" styleClass="title"/>
+                <Label text="Дисциплина" styleClass="field-label"/>
+                <TextField fx:id="disciplineField"/>
+                <Label text="Тема занятия" styleClass="field-label"/>
+                <TextField fx:id="topicField"/>
+                <HBox spacing="10">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Тип занятия" styleClass="field-label"/>
+                        <ComboBox fx:id="typeBox" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Минут" styleClass="field-label"/>
+                        <TextField fx:id="durationField" text="90" prefColumnCount="3"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Курс" styleClass="field-label"/>
+                        <ComboBox fx:id="courseBox" prefWidth="76"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="actions">
+                    <Button fx:id="generateButton" text="Сгенерировать" styleClass="primary" onAction="#onGenerate">
+                        <graphic>
+                            <Region styleClass="btn-icon,icon-sparkle"/>
+                        </graphic>
+                    </Button>
+                    <ProgressIndicator fx:id="progress" visible="false" prefWidth="24" prefHeight="24"/>
+                </HBox>
+                <Label fx:id="messageLabel" wrapText="true" minHeight="-Infinity"/>
+                <Separator/>
+                <Label text="Последние планы" styleClass="subtitle"/>
+                <ListView fx:id="recentList" prefHeight="150" minHeight="110" VBox.vgrow="ALWAYS"/>
+            </VBox>
+            <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS">
+                <Label fx:id="planTitle" styleClass="title" wrapText="true" minHeight="-Infinity"/>
+                <FlowPane fx:id="planMeta" hgap="6" vgap="6"/>
+                <TextArea fx:id="planText" editable="false" wrapText="true" styleClass="plan-text" minHeight="160" VBox.vgrow="ALWAYS"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="Оценка:" styleClass="field-label"/>
+                    <HBox fx:id="ratingBox" alignment="CENTER_LEFT"/>
+                    <Label fx:id="ratingLabel" styleClass="hint"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="questionsButton" text="Вопросы к этому занятию" contentDisplay="RIGHT" onAction="#onOpenQuestions">
+                        <graphic>
+                            <Region styleClass="btn-icon,icon-arrow"/>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+        </HBox>
+    </ScrollPane>
+</Tab>

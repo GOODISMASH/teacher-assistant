@@ -1,0 +1,13 @@
+# сборка Maven
+target/
+
+# папка с готовым exe-файлом (её делает build-exe.cmd)
+dist/
+
+# настройки IntelliJ IDEA
+.idea/
+*.iml
+
+# секретный ключ и локальная база данных - в репозиторий не кладём
+config.properties
+assistant.db

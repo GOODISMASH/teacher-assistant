@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TabPane?>
+
+<!-- Главное окно: четыре вкладки, каждая описана в своём файле -->
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+        <fx:include source="lesson-plan-tab.fxml"/>
+        <fx:include source="questions-tab.fxml"/>
+        <fx:include source="check-tab.fxml"/>
+        <fx:include source="history-tab.fxml"/>
+    </tabs>
+</TabPane>
