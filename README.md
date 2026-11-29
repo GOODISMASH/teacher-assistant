@@ -6,7 +6,7 @@
 плана занятия, предлагает вопросы для семинара и проверяет работы студентов трёх типов — тесты, эссе
 и задачи. Решение о содержании занятия и итоговая оценка всегда остаются за преподавателем.
 
-**Сейчас готов этап 1 — рабочий прототип.** Работают все четыре вкладки главного окна, данные
+Работают все четыре вкладки главного окна, данные
 сохраняются в базе SQLite, нейросеть подключается через общий интерфейс `LlmClient`: заглушка
 (по умолчанию) или Claude от компании Anthropic.
 
@@ -133,26 +133,4 @@ src/main/resources
 └── prompts/                 шаблоны запросов к нейросети
 ```
 
-## Где обязательные элементы ООП
 
-| Тема | Где искать |
-|---|---|
-| Инкапсуляция | `model/*` — закрытые поля, геттеры и сеттеры с проверками (их сообщения видны под формой); ключ Anthropic закрыт внутри `ClaudeLlmClient`; поля вкладок `ui/*` закрыты, FXMLLoader заполняет их через `@FXML` |
-| Наследование | `Checker` → `TestChecker`, `AiChecker` → `EssayChecker`, `ProblemChecker`; `BaseRepository<T>` → репозитории; `BaseTab` → четыре вкладки; `MainWindow extends Application`; `WrapTextCell`, `BadgeCell extends TableCell`; `LlmException extends Exception` |
-| Полиморфизм | `LlmClient` (заглушка и Claude); `checker.check(...)` в `CheckService`; абстрактный `refresh()` в `BaseTab`; переопределение `toString()` (так `ComboBox` и `ListView` показывают объекты), `updateItem()`, `call()` у `Task` |
-| Коллекции | `List`/`ArrayList`, `Map`/`HashMap`/`LinkedHashMap`, `Set`/`TreeSet`, `Map.Entry` — `TestChecker`, `QuestionsTab`, `HistoryTab`, `LessonPlanService`, `MetricsService` |
-| Stream API | `MetricsService` (средние, максимум, фильтры), `LessonPlanService.getPlans()` (filter, sorted, collect), текст ответа Claude в `ClaudeLlmClient` |
-| JDBC | `repository/*` — `DriverManager`, `PreparedStatement`, `ResultSet`, транзакция в `QuestionRepository.saveAll()` |
-| Сервис Spring Boot | `service/*` с аннотацией `@Service`; вкладки `@Component` получают сервисы через конструктор; `MainWindow` запускает Spring и отдаёт его объекты FXMLLoader; `@Bean` в `App`; REST-сервис `ApiController` |
-
-Подробный разбор каждой строки кода — в папке `docs`.
-
-## План этапа 2
-
-- локальная нейросеть Ollama, ограничение времени ответа и кнопка «Повторить»;
-- загрузка работ студентов из нескольких .txt-файлов (имя файла — код работы);
-- сохранение плана и вопросов в .txt и копирование в буфер обмена;
-- учёт времени подготовки к занятию и расчёт процента экономии (критерий 4);
-- история проверок, удаление записей;
-- модульные тесты JUnit 5 (`TestCheckerTest`, `PromptBuilderTest`, `MetricsServiceTest`);
-- итоговая сборка exe-файла и установщика.
